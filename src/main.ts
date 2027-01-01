@@ -174,7 +174,7 @@ async function begin() {
     out = 0;
     answered = -1;
     asked = tour.flight?.to ?? tour.at;
-    fireText.textContent = "Put the fires out";
+    fireText.textContent = "Put them out";
     if (want > 5.7 && want < 18.75) {
       // it needs the dark
       want = 19.25;
