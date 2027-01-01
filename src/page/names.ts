@@ -7,8 +7,10 @@ export type Mark = { fort: Fort; x: number; y: number };
 export class Names {
   readonly items = new Map<string, { b: HTMLButtonElement; l: SVGLineElement; far: HTMLElement; on: boolean }>();
   private svg: SVGSVGElement;
+  /** how far apart two names have to start for every pixel that one of them starts higher up */
+  private lean = 1;
   constructor(
-    box: HTMLElement,
+    private box: HTMLElement,
     forts: Fort[],
     readonly o: { gap: number; rise: number; quiet?: boolean; pick: (f: Fort) => void },
   ) {
@@ -35,6 +37,7 @@ export class Names {
 
   /** How far away everything is from here. */
   from(at: Fort, forts: Fort[]) {
+    this.lean = 1 / Math.tan((-parseFloat(getComputedStyle(this.box).getPropertyValue("--slant")) * Math.PI) / 180);
     for (const f of forts) {
       const i = this.items.get(f.id)!;
       if (f === at) continue;
@@ -47,12 +50,14 @@ export class Names {
   show(marks: Mark[]) {
     marks.sort((a, b) => a.x - b.x);
     const x = marks.map((m) => m.x),
-      { gap, rise } = this.o;
+      { gap, rise } = this.o,
+      y = (i: number) => marks[i].y - rise - Math.abs(x[i] - marks[i].x) * 0.25;
     // peaks close together: spread their names, keep the lines on the peaks
     for (let k = 0; k < 24; k++) {
       let ok = true;
       for (let i = 1; i < x.length; i++) {
-        const lack = gap - (x[i] - x[i - 1]);
+        // on a slant, a name that starts higher up comes closer to the one before it
+        const lack = gap + Math.max(0, y(i - 1) - y(i)) * this.lean - (x[i] - x[i - 1]);
         if (lack > 0.3) {
           x[i] += lack / 2;
           x[i - 1] -= lack / 2;
@@ -64,13 +69,13 @@ export class Names {
     const seen = new Set<string>();
     marks.forEach((m, i) => {
       const t = this.items.get(m.fort.id)!,
-        y = m.y - rise - Math.abs(x[i] - m.x) * 0.25;
+        top = y(i);
       seen.add(m.fort.id);
-      t.b.style.transform = `translate(${x[i].toFixed(1)}px, ${y.toFixed(1)}px) rotate(var(--slant))`;
+      t.b.style.transform = `translate(${x[i].toFixed(1)}px, ${top.toFixed(1)}px) rotate(var(--slant))`;
       t.l.setAttribute("x1", m.x.toFixed(1));
       t.l.setAttribute("y1", m.y.toFixed(1));
       t.l.setAttribute("x2", x[i].toFixed(1));
-      t.l.setAttribute("y2", y.toFixed(1));
+      t.l.setAttribute("y2", top.toFixed(1));
       if (!t.on) {
         t.on = true;
         t.b.classList.add("on");
