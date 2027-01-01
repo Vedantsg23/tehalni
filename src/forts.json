@@ -1,0 +1,14 @@
+[
+  { "id": "rajgad", "name": "Rajgad", "marathi": "राजगड", "lat": 18.24583, "lon": 73.68222, "height": 1376 },
+  { "id": "torna", "name": "Torna", "marathi": "तोरणा", "lat": 18.27556, "lon": 73.62222, "height": 1403 },
+  { "id": "sinhagad", "name": "Sinhagad", "marathi": "सिंहगड", "lat": 18.36556, "lon": 73.75472, "height": 1317 },
+  { "id": "purandar", "name": "Purandar", "marathi": "पुरंदर", "lat": 18.27694, "lon": 73.97056, "height": 1387 },
+  { "id": "raigad", "name": "Raigad", "marathi": "रायगड", "lat": 18.23639, "lon": 73.45056, "height": 869 },
+  { "id": "lingana", "name": "Lingana", "marathi": "लिंगाणा", "lat": 18.25289, "lon": 73.50189, "height": 905 },
+  { "id": "lohagad", "name": "Lohagad", "marathi": "लोहगड", "lat": 18.70972, "lon": 73.47722, "height": 1033 },
+  { "id": "visapur", "name": "Visapur", "marathi": "विसापूर", "lat": 18.72167, "lon": 73.49278, "height": 1084 },
+  { "id": "tikona", "name": "Tikona", "marathi": "तिकोना", "lat": 18.63194, "lon": 73.51278, "height": 1066 },
+  { "id": "tung", "name": "Tung", "marathi": "तुंग", "lat": 18.66056, "lon": 73.46167, "height": 1075 },
+  { "id": "korigad", "name": "Korigad", "marathi": "कोरीगड", "lat": 18.61944, "lon": 73.38611, "height": 923 },
+  { "id": "rohida", "name": "Rohida", "marathi": "रोहिडा", "lat": 18.1025, "lon": 73.82056, "height": 1100 }
+]

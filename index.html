@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Tehalni: twelve forts that watch each other</title>
+    <meta name="description" content="Stand on twelve hill forts near Pune, in real 3D terrain from NASA's height data. See which forts can see each other, wait for the sea of cloud, and light a fire." />
+    <meta name="theme-color" content="#f0d4bc" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="canonical" href="https://tehalni.vercel.app/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://tehalni.vercel.app/" />
+    <meta property="og:title" content="Tehalni: twelve forts that watch each other" />
+    <meta property="og:description" content="Real 3D terrain of the Sahyadri near Pune. Fly from fort to fort along their lines of sight." />
+    <meta property="og:image" content="https://tehalni.vercel.app/card.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <canvas id="view" aria-hidden="true"></canvas>
+    <div id="peaks" class="slanted"></div>
+
+    <header>
+      <h1 id="title"><span lang="mr">टेहळणी</span> Tehalni</h1>
+      <p>
+        Marathi for keeping a lookout. Twelve hill forts near Pune, and who can see whom.
+        <span class="live-only" id="how">Drag to look around. Pick a name to fly there.</span>
+      </p>
+    </header>
+
+    <details id="about">
+      <summary>About</summary>
+      <div role="region" aria-label="About this page">
+        <p>
+          The hills are real. Their heights come from NASA’s space shuttle, one every 30 metres. The page works out from them which forts can see each other on a clear day. The rock, the woods, the
+          walls and the weather are drawn by code.
+        </p>
+        <p>
+          A project by <a href="https://vedant-gadage.vercel.app/">Vedant Gadage</a>, a computer engineering student in Pune.
+          <a href="https://github.com/Vedantsg23/tehalni">See the code</a>.
+        </p>
+      </div>
+    </details>
+
+    <section id="panel" class="live-only" aria-label="Lookout">
+      <div id="here" aria-live="polite">
+        <h2><span id="name"></span> <span id="marathi" lang="mr"></span></h2>
+        <p id="text"></p>
+        <p id="sees"></p>
+      </div>
+      <div id="round">
+        <canvas id="strip" aria-hidden="true"></canvas>
+        <div id="names" class="slanted"></div>
+      </div>
+      <div id="tools">
+        <div id="time">
+          <input id="hour" type="range" min="5" max="20.5" step="0.05" value="6.9" aria-label="Time of day" />
+          <output id="clock" for="hour"></output>
+        </div>
+        <fieldset id="weather">
+          <legend>Weather</legend>
+          <label><input type="radio" name="weather" value="clear" /><span>Clear</span></label>
+          <label><input type="radio" name="weather" value="sea" checked /><span>Sea of cloud</span></label>
+          <label><input type="radio" name="weather" value="rain" /><span>Rain</span></label>
+        </fieldset>
+        <button id="fire" type="button"><span>Light a fire</span></button>
+        <button id="sound" type="button" aria-pressed="false">Sound off</button>
+      </div>
+    </section>
+
+    <main id="list">
+      <!--forts-->
+    </main>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
